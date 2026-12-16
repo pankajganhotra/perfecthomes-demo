@@ -5,7 +5,7 @@ Crawled with headless Chromium (desktop 1440 and mobile 390) plus Lighthouse mob
 ## Broken links and pages
 | Where | URL | Status | Impact |
 |---|---|---|---|
-| Header nav, every page (+ buttons, 42 occurrences) | `/about` | **404** | Real page is `/about.html` (200). Host is Hostinger PHP with no extensionless rewrite. |
+| Header nav and buttons, every page (9 occurrences across 4 pages) | `/about` | **404** | Real page is `/about.html` (200). Host is Hostinger PHP with no extensionless rewrite. |
 | same (11 occurrences) | `/services` | **404** | Real page `/services.html`. The nav item labelled "Properties" points here. |
 | same (22 occurrences, every "Talk to an Expert" CTA) | `/contact` | **404** | Real page `/contact.html`. Every primary CTA on the site dead-ends. |
 | Nav "Properties" / "Achievements" | `/properties.html`, `/achievements.html` | **404** | No such pages. "Properties" is mislabelled to the services page; "Achievements" is only a home-page anchor. |
@@ -28,12 +28,12 @@ Working: `tel:+919899579454`, `mailto:perfecthomes1982@gmail.com`, `wa.me/919899
 ## SEO / structure
 - No LocalBusiness/RealEstateAgent schema, no canonical, no Open Graph tags found on the home page.
 - Generic `<title>` per page, no Faridabad keywords in titles of inner pages.
-- Home page Lighthouse SEO shows 100 only because the checks are basic; the real issue is 404 navigation, which crawlers hit on every page.
+- Lighthouse SEO scores 100 on the current site because it only checks basics; it does not catch that the nav links crawlers follow all 404.
 
 ## Mobile
 - No horizontal overflow at 390px on any page.
 - The hero video area renders as an empty dark block until the 15 MB video loads; on slow data it is the entire first screen.
-- Accessibility 78 to 84: low contrast and missing form/button labels per Lighthouse.
+- Lighthouse accessibility is 78 to 84 on the current site (details not itemised here).
 
 ## Lighthouse mobile before (current site)
 | Page | Perf | A11y | Best-pr. | SEO | LCP | CLS | Weight |
@@ -53,7 +53,7 @@ Working: `tel:+919899579454`, `mailto:perfecthomes1982@gmail.com`, `wa.me/919899
 | /achievements | 100 | 94 | 100 | 69 | 1.7 s | 0 | 169 KiB |
 | /contact | 100 | 95 | 100 | 69 | 1.0 s | 0 | 587 KiB |
 
-SEO 69 on the demo is deliberate: Lighthouse deducts for the `noindex` robots tag we set so the demo never competes with perfecthomes.co.in. Without it the page scores 100.
+SEO 69 on the demo is deliberate: Lighthouse deducts for the `noindex` robots tag we set so the demo never competes with perfecthomes.co.in. Everything else in the SEO category passes.
 
 ## What the demo fixes
 Working nav and CTAs (clean URLs), real Properties page with type/location/budget/BHK filters (sample data, clearly badged), Achievements page with testimonials (sample, badged), WhatsApp-first enquiry form, LocalBusiness schema, self-hosted fonts, optimised images (7.8 MB home to 414 KB), footer without dead links.
