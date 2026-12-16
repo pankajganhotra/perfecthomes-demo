@@ -31,6 +31,8 @@ return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/img/house.webp"><meta name="theme-color" content="#0f1620">
 <link rel="icon" type="image/png" href="/img/favicon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 ${schema?`<script type="application/ld+json">${JSON.stringify(schema)}</script>`:''}
 </head><body>
