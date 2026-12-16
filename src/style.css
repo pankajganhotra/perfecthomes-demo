@@ -23,7 +23,7 @@ em{font-style:italic;font-weight:400;color:var(--accent)}
 .btn-sm{min-height:40px;padding:.4rem 1rem;font-size:1rem}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* banner */
-.concept{background:var(--ink);color:#fff;font-size:1rem;text-align:center;padding:.55rem 1rem;line-height:1.4}
+.concept{background:var(--ink);color:#fff;font-size:1rem;text-align:center;padding:.55rem 1rem;line-height:1.5}
 .concept b{color:#ffb4b8;font-weight:600}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(251,249,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
