@@ -42,7 +42,7 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script
 <div><div class="big">Perfect Homes</div><p>Residential, commercial, industrial and plots across Faridabad and Delhi-NCR. Honest advice since ${SINCE}.</p></div>
 <div><p class="h4">Explore</p>${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
 <div><p class="h4">Localities</p>${LOCALITIES.slice(0, 6).map((l) => `<a href="/localities#${l.slug}">${l.name}</a>`).join('')}</div>
-<div><p class="h4">Contact</p><a href="tel:${TEL}">${PHONE}</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" rel="noopener">Instagram @perfecthomesfaridabad</a><p style="font-size:.9rem;margin-top:8px">${ADDR}</p></div></div>
+<div><p class="h4">Contact</p><a href="tel:${TEL}">${PHONE}</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" rel="noopener">Instagram @perfecthomesfaridabad</a><p style="font-size:1rem;margin-top:8px">${ADDR}</p></div></div>
 <p class="legal">Concept by TVC, not the official Perfect Homes site. Listings, prices, renders, locality figures and testimonials marked “Sample” or “Indicative” are placeholders for demonstration only. Logo mark, copy, phone number, photos and partner logos belong to Perfect Homes and their partners.</p></div></footer>
 <div class="dock"><a class="c" href="tel:${TEL}" aria-label="Call Perfect Homes">${IC.ph}<span class="sr">Call</span></a><a class="w" href="${wa('Hi Perfect Homes, I found you online and want to know more.')}">${IC.wa}WhatsApp us</a></div>
 <script src="/site.js" defer></script></body></html>`;
@@ -102,7 +102,7 @@ page('index.html', {
 <button class="btn btn-sun" type="submit">Search</button></form>
 <div class="sunbar"><div class="t"><label for="sun" class="sr">Time of day</label><span aria-hidden="true">☀</span><output id="sunout" for="sun">5:36 PM · Golden hour</output><input id="sun" type="range" min="5.5" max="21" step="0.05" value="17.6"><button type="button" data-h="8">Morning</button><button type="button" data-h="12.5">Noon</button><button type="button" data-h="17.8">Golden</button><button type="button" data-h="20.4">Night</button><button type="button" data-h="now">Now</button></div><span class="cue">Move the sun. The light on this home follows the hour.</span></div></div></section>
 
-<section class="sec"><div class="wrap split"><div data-r><p class="eyebrow">Our story</p><div class="big-num" aria-label="${YEARS} years">${YEARS}<em style="font-size:.28em;letter-spacing:0"> years in Faridabad</em></div></div>
+<section class="sec"><div class="wrap split"><div data-r><p class="eyebrow">Our story</p><div class="big-num" aria-label="${YEARS} years">${YEARS}<em style="font-size:1rem;letter-spacing:0"> years in Faridabad</em></div></div>
 <div data-r><h2>Advice that starts with <em>listening.</em></h2><p class="lead" style="margin:20px 0 28px">Perfect Homes has helped Faridabad families and businesses find the right property since ${SINCE}. We tell you what a location is really like, what the price is really for, and when to wait.</p>
 <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div><strong>250+</strong><span>Properties*</span></div><div><strong>12+</strong><span>NCR locations*</span></div><div><strong>500+</strong><span>Happy buyers*</span></div></div><p class="small" style="margin-top:12px">*As stated by Perfect Homes.</p></div></div></section>
 
@@ -110,7 +110,7 @@ page('index.html', {
 <div class="grid g3">${featured.map((l) => `<div data-r>${card(l)}</div>`).join('')}</div></div></section>
 
 <section class="sec"><div class="wrap"><div class="sec-head" data-r><div><p class="eyebrow">Locality guides</p><h2>Know the sector <em>before you visit.</em></h2></div><a class="btn btn-line" href="/localities">All guides ${IC.arr}</a></div>
-<div class="loc-grid">${LOCALITIES.slice(0, 6).map((l) => `<a class="lt" href="/localities#${l.slug}" data-r><span class="z">${l.zone}</span><h3>${l.name}</h3><p>${l.tag}</p><span class="pr">${l.psf} <small style="font:400 0.8rem var(--sans);color:var(--mute)">/ sq ft, indicative</small></span></a>`).join('')}</div></div></section>
+<div class="loc-grid">${LOCALITIES.slice(0, 6).map((l) => `<a class="lt" href="/localities#${l.slug}" data-r><span class="z">${l.zone}</span><h3>${l.name}</h3><p>${l.tag}</p><span class="pr">${l.psf} <small style="font:400 1rem var(--sans);color:var(--mute)">/ sq ft, indicative</small></span></a>`).join('')}</div></div></section>
 
 <section class="sec dark"><div class="wrap"><div class="sec-head" data-r><div><p class="eyebrow">How we work</p><h2>Four steps. <em>No pressure.</em></h2></div></div>
 <div class="steps">${[['Tell us what you need', 'Budget, sector, purpose. Five minutes on WhatsApp or the phone.'], ['A short, honest list', 'Three to five options we would put our own name on, with the downsides said out loud.'], ['Visit and compare', 'Site visits in one weekend. We bring the numbers: price per sq ft, society health, commute.'], ['Close with confidence', 'Booking, paperwork and handover support until the keys are in your hand.']].map(([t, d]) => `<div class="step" data-r><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div></section>
