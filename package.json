@@ -1,0 +1,30 @@
+{
+  "name": "perfecthomes-demo",
+  "version": "1.0.0",
+  "description": "Static concept site, not the official Perfect Homes site (noindex). Source in `src/` + `build.mjs`; `node build.mjs` writes `site/`. Deployed from `site/` on Vercel at perfecthomes.thevibecoder.co.in. Listings and testimonials are marked \"Sample\".",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pankajganhotra/perfecthomes-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/pankajganhotra/perfecthomes-demo/issues"
+  },
+  "homepage": "https://github.com/pankajganhotra/perfecthomes-demo#readme",
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
