@@ -215,3 +215,4 @@ em{font-style:italic}
  .facts{grid-template-columns:repeat(2,1fr)}.dock{left:14px;right:14px;bottom:14px}.dock .w{flex:1;justify-content:center}.team-card{grid-template-columns:100px 1fr}.team-card img{width:100px}
  .seg{margin-left:0}.fbar label{flex:1 1 44%}.cta{border-radius:26px}.stats strong{font-size:2.4rem}.big-num{font-size:6.2rem}
 }
+.home .hdr:not(.solid){backdrop-filter:none;-webkit-backdrop-filter:none}
