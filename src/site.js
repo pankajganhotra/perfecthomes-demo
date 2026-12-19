@@ -80,6 +80,9 @@ if (enq) {
     put('#p-name', val('name').trim() || 'Your name'); put('#p-loc', val('loc') || 'Not sure yet'); put('#p-type', val('ptype')); put('#p-bud', bud || 'Open');
     put('#p-when', day || time ? [day, time].filter(Boolean).join(' · ') : 'To be agreed'); put('#p-ref', ref);
   };
+  const mq = matchMedia('(max-width:1020px)'), home = pass.parentElement, sub = $('button[type=submit]', enq);
+  const place = () => { if (mq.matches) enq.insertBefore(pass, sub); else home.append(pass); };
+  mq.addEventListener('change', place); place();
   enq.addEventListener('input', upd); enq.addEventListener('change', upd); upd();
   enq.addEventListener('submit', (e) => {
     e.preventDefault(); const d = Object.fromEntries(new FormData(enq)); if (d.website) return;

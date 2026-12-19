@@ -245,7 +245,7 @@ em{font-style:italic}
 .cmp-l{position:absolute;bottom:14px;padding:7px 14px;border-radius:99px;background:rgba(13,18,15,.78);color:#fff;font-size:1rem;font-weight:500;pointer-events:none}.cmp-lb{left:14px}.cmp-la{right:14px}.cmp-s{position:absolute;top:14px;left:14px;pointer-events:none}
 .cmp-note{margin-top:14px}
 /* visit pass */
-.vp-split{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.vp-col{position:sticky;top:calc(var(--hdr) + 24px);display:grid;gap:28px}
+.vp-split{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.vp-split{align-items:stretch!important}.vp-col{display:block}.vp-col .pass{position:sticky;top:calc(var(--hdr) + 24px)}
 .opts.days{max-width:100%}.opts.days label span{min-width:76px;text-align:center;line-height:1.25;padding:8px 14px}.opts.days b{display:block;font-size:1.15rem}.opts.days small{display:block;font-size:1rem;opacity:.85}
 .pass{position:relative;background:var(--ink);color:#f5f2eb;border-radius:22px;padding:24px 24px 0;overflow:hidden;box-shadow:0 18px 40px rgba(17,23,19,.18);-webkit-mask:radial-gradient(circle 12px at 0 calc(100% - 64px),transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% calc(100% - 64px),transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 calc(100% - 64px),transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% calc(100% - 64px),transparent 98%,#000) right/51% 100% no-repeat}
 .pass-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.pass-k{font:400 1.5rem var(--ser);color:var(--sun)}
@@ -254,7 +254,9 @@ em{font-style:italic}
 .pass-stub{display:flex;justify-content:space-between;align-items:center;height:64px;border-top:2px dashed rgba(245,242,235,.35);font-size:1rem;color:rgba(245,242,235,.8)}.pass-stub b{color:#fff;font-weight:600}
 .pass-bar{width:96px;height:30px;background:repeating-linear-gradient(90deg,#f5f2eb 0 2px,transparent 2px 5px,#f5f2eb 5px 6px,transparent 6px 10px)}
 .pass dd,.pass-n{transition:opacity .2s}
-@media (max-width:1020px){.vp-split{grid-template-columns:1fr}.vp-col{position:static;order:-1}.lc{flex-basis:min(78vw,340px)}}
+@media (max-width:1020px){.vp-split{grid-template-columns:1fr}.vp-col{display:none}.form .pass{position:relative;top:auto}.lc{flex-basis:min(78vw,340px)}}
 @media (prefers-reduced-motion:reduce){.lr-vp{overflow:visible}.lr-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));width:auto;padding:0 20px;max-width:1240px;margin:0 auto}.lc{flex-basis:auto}}
 /* keep below-fold sections out of the initial render (Lighthouse) */
 #plot-home,.lrow:not(.pinned){content-visibility:auto;contain-intrinsic-size:auto 760px}
+
+.opts.days label span{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:64px;box-sizing:border-box}
