@@ -65,10 +65,46 @@ if (lb) { $$('.gal button').forEach((b) => b.addEventListener('click', () => { $
 // locality spy
 const lgn = $$('.lg-nav a');
 if (lgn.length && 'IntersectionObserver' in window) { const sec = lgn.map((a) => $(a.getAttribute('href'))); const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) lgn.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' }); sec.forEach((s) => s && io.observe(s)); }
-// enquiry -> WhatsApp
+// enquiry -> WhatsApp, with the live visit pass
 const enq = $('#enq');
-if (enq) enq.addEventListener('submit', (e) => {
-  e.preventDefault(); const d = Object.fromEntries(new FormData(enq)); if (d.website) return;
-  const t = `Hi Perfect Homes, I want to ${d.intent || 'buy'}.${d.name ? '\nName: ' + d.name : ''}${d.phone ? '\nPhone: ' + d.phone : ''}\nType: ${d.ptype}${d.loc ? '\nLocation: ' + d.loc : ''}${d.budget ? '\nBudget: ' + d.budget : ''}${d.msg ? '\n' + d.msg : ''}`;
-  location.href = `https://wa.me/${enq.dataset.wa}?text=${encodeURIComponent(t)}`;
-});
+if (enq) {
+  const days = $('#days'), pass = $('#pass'), el = (n) => enq.elements[n];
+  const fmt = new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }), wd = new Intl.DateTimeFormat('en-IN', { weekday: 'short' }), dm = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
+  for (let i = 1; i <= 7; i++) { const d = new Date(); d.setDate(d.getDate() + i); const l = document.createElement('label'); l.innerHTML = '<input type="radio" name="day"><span><b></b><small></small></span>'; l.firstChild.value = fmt.format(d); $('b', l).textContent = wd.format(d); $('small', l).textContent = dm.format(d); days.append(l); }
+  const q = new URLSearchParams(location.search).get('loc'); if (q) { const m = $$('input[name=loc]', enq).find((r) => r.value.toLowerCase().replace(/ /g, '-') === q); if (m) m.checked = true; }
+  const ref = 'PH-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const val = (n) => { const r = el(n); return r && r.value; };
+  const put = (id, t) => { const n = $(id, pass); if (n && n.textContent !== t) n.textContent = t; };
+  const upd = () => {
+    const bud = val('budget'), day = val('day'), time = val('time');
+    put('#p-name', val('name').trim() || 'Your name'); put('#p-loc', val('loc') || 'Not sure yet'); put('#p-type', val('ptype')); put('#p-bud', bud || 'Open');
+    put('#p-when', day || time ? [day, time].filter(Boolean).join(' · ') : 'To be agreed'); put('#p-ref', ref);
+  };
+  const mq = matchMedia('(max-width:1020px)'), home = pass.parentElement, sub = $('button[type=submit]', enq);
+  const place = () => { if (mq.matches) enq.insertBefore(pass, sub); else home.append(pass); };
+  mq.addEventListener('change', place); place();
+  enq.addEventListener('input', upd); enq.addEventListener('change', upd); upd();
+  enq.addEventListener('submit', (e) => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(enq)); if (d.website) return;
+    const when = [d.day, d.time].filter(Boolean).join(', ');
+    const t = `Hi Perfect Homes, I want to ${d.intent || 'buy'}.${d.name ? '\nName: ' + d.name : ''}${d.phone ? '\nPhone: ' + d.phone : ''}\nType: ${d.ptype}${d.loc ? '\nLocation: ' + d.loc : ''}${d.budget ? '\nBudget: ' + d.budget : ''}${when ? '\nVisit: ' + when : ''}\nVisit pass ref: ${ref}${d.msg ? '\n' + d.msg : ''}`;
+    location.href = `https://wa.me/${enq.dataset.wa}?text=${encodeURIComponent(t)}`;
+  });
+}
+// locality row: readout on the native snap scroller (mobile, touch, reduced motion)
+const lrv = $('.lr-vp'), lrn = $('#lr-n');
+if (lrv && lrn) {
+  const cs = [...lrv.querySelectorAll('.lc')];
+  lrv.addEventListener('scroll', () => { if (!$('.lrow.pinned')) { const max = lrv.scrollWidth - lrv.clientWidth; lrn.textContent = String(max > 0 ? Math.round(lrv.scrollLeft / max * (cs.length - 1)) + 1 : 1).padStart(2, '0'); } }, { passive: true });
+}
+// desktop pointer motion (Lenis + pinned row), lazy
+if (!reduced && matchMedia('(hover:hover) and (pointer:fine) and (min-width:1021px)').matches) {
+  const go = () => import('/motion.js').then((m) => m.start()).catch(() => { });
+  addEventListener('load', () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200)), { once: true });
+}
+// plot to home compare
+const cmp = $('#cmp'), cr = $('#cmp-r');
+if (cmp && cr) {
+  const set = () => { cmp.style.setProperty('--p', cr.value); const v = +cr.value; cr.setAttribute('aria-valuetext', v < 15 ? 'Empty plot' : v > 85 ? 'Finished home' : v + ' percent plot, rest home'); };
+  cr.addEventListener('input', set); set();
+}
