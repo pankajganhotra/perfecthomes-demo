@@ -147,9 +147,9 @@ export function createScene(canvas, { mobile = false, onFrame } = {}) {
   add(box, concrete, 3.5, 3.55, 4.4, 7.5, 0.12, 1.2, true, true, house);
 
   // pool + deck
-  add(box, stone, 7.5, 0.04, 8.5, 12, 0.08, 6.5, false, true);
-  const poolW = add(box, water, 7.5, 0.1, 8.5, 9, 0.04, 3.6, false, true);
-  add(box, concrete, 7.5, 0.06, 8.5, 9.6, 0.05, 4.2, false, true);
+  add(box, stone, 7.5, 0.04, 8.5, 12, 0.08, 6.5, false, true, house);
+  const poolW = add(box, water, 7.5, 0.1, 8.5, 9, 0.04, 3.6, false, true, house);
+  add(box, concrete, 7.5, 0.06, 8.5, 9.6, 0.05, 4.2, false, true, house);
   add(box, dark, 7.5, 0.12, 8.5, 9, 0.02, 3.6, false, false).visible = false;
 
   // boundary wall + gate posts
@@ -254,5 +254,5 @@ export function createScene(canvas, { mobile = false, onFrame } = {}) {
     onFrame?.();
   }
   setTime(hour);
-  return { renderer, scene, camera, state, setTime, getTime: () => hour, render, resize, pose, dispose() { renderer.dispose(); } };
+  return { house, renderer, scene, camera, state, setTime, getTime: () => hour, render, resize, pose, dispose() { renderer.dispose(); } };
 }
